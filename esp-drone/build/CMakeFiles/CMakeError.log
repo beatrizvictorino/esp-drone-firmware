@@ -1,17 +1,17 @@
 Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
 Change Dir: C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_bcfeb && [1/2] Building C object CMakeFiles/cmTC_bcfeb.dir/src.c.obj
-[2/2] Linking C executable cmTC_bcfeb
-FAILED: cmTC_bcfeb 
-cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  CMakeFiles/cmTC_bcfeb.dir/src.c.obj -o cmTC_bcfeb   && cd ."
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj:(.literal+0x4): undefined reference to `pthread_create'
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj:(.literal+0x8): undefined reference to `pthread_detach'
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj:(.literal+0xc): undefined reference to `pthread_cancel'
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj:(.literal+0x10): undefined reference to `pthread_join'
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj:(.literal+0x14): undefined reference to `pthread_atfork'
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj:(.literal+0x18): undefined reference to `pthread_exit'
-c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_bcfeb.dir/src.c.obj: in function `main':
+Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_9ec01 && [1/2] Building C object CMakeFiles/cmTC_9ec01.dir/src.c.obj
+[2/2] Linking C executable cmTC_9ec01
+FAILED: cmTC_9ec01 
+cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  CMakeFiles/cmTC_9ec01.dir/src.c.obj -o cmTC_9ec01   && cd ."
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj:(.literal+0x4): undefined reference to `pthread_create'
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj:(.literal+0x8): undefined reference to `pthread_detach'
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj:(.literal+0xc): undefined reference to `pthread_cancel'
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj:(.literal+0x10): undefined reference to `pthread_join'
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj:(.literal+0x14): undefined reference to `pthread_atfork'
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj:(.literal+0x18): undefined reference to `pthread_exit'
+c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: CMakeFiles/cmTC_9ec01.dir/src.c.obj: in function `main':
 src.c:(.text+0x1c): undefined reference to `pthread_create'
 c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: src.c:(.text+0x26): undefined reference to `pthread_detach'
 c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: src.c:(.text+0x30): undefined reference to `pthread_cancel'
@@ -46,10 +46,10 @@ int main(void)
 Determining if the function pthread_create exists in the pthreads failed with the following output:
 Change Dir: C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_e404e && [1/2] Building C object CMakeFiles/cmTC_e404e.dir/CheckFunctionExists.c.obj
-[2/2] Linking C executable cmTC_e404e
-FAILED: cmTC_e404e 
-cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  -DCHECK_FUNCTION_EXISTS=pthread_create  CMakeFiles/cmTC_e404e.dir/CheckFunctionExists.c.obj -o cmTC_e404e  -lpthreads && cd ."
+Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_4fec1 && [1/2] Building C object CMakeFiles/cmTC_4fec1.dir/CheckFunctionExists.c.obj
+[2/2] Linking C executable cmTC_4fec1
+FAILED: cmTC_4fec1 
+cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  -DCHECK_FUNCTION_EXISTS=pthread_create  CMakeFiles/cmTC_4fec1.dir/CheckFunctionExists.c.obj -o cmTC_4fec1  -lpthreads && cd ."
 c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: cannot find -lpthreads
 collect2.exe: error: ld returned 1 exit status
 ninja: build stopped: subcommand failed.
@@ -59,10 +59,10 @@ ninja: build stopped: subcommand failed.
 Determining if the function pthread_create exists in the pthread failed with the following output:
 Change Dir: C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_38973 && [1/2] Building C object CMakeFiles/cmTC_38973.dir/CheckFunctionExists.c.obj
-[2/2] Linking C executable cmTC_38973
-FAILED: cmTC_38973 
-cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  -DCHECK_FUNCTION_EXISTS=pthread_create  CMakeFiles/cmTC_38973.dir/CheckFunctionExists.c.obj -o cmTC_38973  -lpthread && cd ."
+Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_4419e && [1/2] Building C object CMakeFiles/cmTC_4419e.dir/CheckFunctionExists.c.obj
+[2/2] Linking C executable cmTC_4419e
+FAILED: cmTC_4419e 
+cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  -DCHECK_FUNCTION_EXISTS=pthread_create  CMakeFiles/cmTC_4419e.dir/CheckFunctionExists.c.obj -o cmTC_4419e  -lpthread && cd ."
 c:/espressif/tools/xtensa-esp32s3-elf/esp-2022r1-11.2.0/xtensa-esp32s3-elf/bin/../lib/gcc/xtensa-esp32s3-elf/11.2.0/../../../../xtensa-esp32s3-elf/bin/ld.exe: cannot find -lpthread
 collect2.exe: error: ld returned 1 exit status
 ninja: build stopped: subcommand failed.
@@ -72,10 +72,10 @@ ninja: build stopped: subcommand failed.
 Determining if compiler accepts -pthread failed with the following output:
 Change Dir: C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/build/CMakeFiles/CMakeTmp
 
-Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_fe93d && [1/2] Building C object CMakeFiles/cmTC_fe93d.dir/CheckForPthreads.c.obj
-[2/2] Linking C executable cmTC_fe93d
-FAILED: cmTC_fe93d 
-cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  CMakeFiles/cmTC_fe93d.dir/CheckForPthreads.c.obj -o cmTC_fe93d  -pthread && cd ."
+Run Build Command(s):C:/Espressif/tools/ninja/1.10.2/ninja.exe cmTC_ec8be && [1/2] Building C object CMakeFiles/cmTC_ec8be.dir/CheckForPthreads.c.obj
+[2/2] Linking C executable cmTC_ec8be
+FAILED: cmTC_ec8be 
+cmd.exe /C "cd . && C:\Espressif\tools\xtensa-esp32s3-elf\esp-2022r1-11.2.0\xtensa-esp32s3-elf\bin\xtensa-esp32s3-elf-gcc.exe -mlongcalls  CMakeFiles/cmTC_ec8be.dir/CheckForPthreads.c.obj -o cmTC_ec8be  -pthread && cd ."
 xtensa-esp32s3-elf-gcc.exe: error: unrecognized command-line option '-pthread'
 ninja: build stopped: subcommand failed.
 

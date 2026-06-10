@@ -46,29 +46,33 @@
 //#define ENABLE_THRUST_BAT_COMPENSATED
 
 
-#define NBR_OF_MOTORS 4
+#define NBR_OF_MOTORS 5
 // Motors IDs define
 #define MOTOR_M1  0
 #define MOTOR_M2  1
 #define MOTOR_M3  2
 #define MOTOR_M4  3
+#define MOTOR_M5  4
 
 #ifdef CONFIG_TARGET_ESPLANE_V2_S2
     #define MOTOR3_GPIO  CONFIG_MOTOR01_PIN         // M1 for ESP32FC
     #define MOTOR4_GPIO  CONFIG_MOTOR02_PIN        // M2 for ESP32FC
     #define MOTOR1_GPIO  CONFIG_MOTOR03_PIN        // M3 for ESP32FC
     #define MOTOR2_GPIO  CONFIG_MOTOR04_PIN        // M4 for ESP32FC
+    #define MOTOR5_GPIO  21                         // pino motor 5       
 #else
     #define MOTOR1_GPIO  CONFIG_MOTOR01_PIN         // M1 for ESP32FC
     #define MOTOR2_GPIO  CONFIG_MOTOR02_PIN        // M2 for ESP32FC
     #define MOTOR3_GPIO  CONFIG_MOTOR03_PIN        // M3 for ESP32FC
     #define MOTOR4_GPIO  CONFIG_MOTOR04_PIN        // M4 for ESP32FC
+    #define MOTOR5_GPIO  21                         // pino motor 5       
 #endif
 
 #define MOT_PWM_CH1  4      // Motor M1 pwmchannel
 #define MOT_PWM_CH2  5      // Motor M2 pwmchannel
 #define MOT_PWM_CH3  6      // Motor M3 pwmchannel
 #define MOT_PWM_CH4  7      // Motor M4 pwmchannel     
+#define MOT_PWM_CH5  8      // Motor M5 pwmchannel
 
 // Test defines
 #define MOTORS_TEST_RATIO         (uint16_t)(0.2*(1<<16))
