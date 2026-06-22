@@ -42,12 +42,18 @@ static const MotorPerifDef CONN_M4 = {
     .drvType = BRUSHED,
 };
 
+// Connector M5 (Motor Central)
+static const MotorPerifDef CONN_M5 = {
+    .drvType = BRUSHED,
+};
+
 /**
- * Default brushed mapping to M1-M4 connectors.
+ * Default brushed mapping to M1-M5 connectors.
  */
 const MotorPerifDef *motorMapDefaultBrushed[NBR_OF_MOTORS] = {
     &CONN_M1,
     &CONN_M2,
     &CONN_M3,
-    &CONN_M4
+    &CONN_M4,
+    &CONN_M5
 };

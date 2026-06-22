@@ -60,70 +60,64 @@ void powerStop()
   motorsSetRatio(MOTOR_M3, 0);
   motorsSetRatio(MOTOR_M4, 0);
   motorsSetRatio(MOTOR_M5, 0); // add (parar se houver emergência)
-} // <-- A CHAVE QUE FALTAVA FOI ADICIONADA AQUI!
+} 
 
 void powerDistribution(const control_t *control)
 {
-  // 3.  MATEMÁTICA DO VOO 
-  // O Motor 5 (Central) assume o empuxo principal para levantar o drone
-  motorPower.m5 = limitThrust(control->thrust);
-  
-  // Os motores 1 a 4 recebem uma fração do empuxo (ex: dividimos por 5, o que dá 20%) 
-  // Eles precisam dessa base de giro para não desligarem enquanto fazem a estabilização
-  uint32_t base_thrust_m1_m4 = control->thrust / 5; 
-
-  #ifdef QUAD_FORMATION_X
-    int16_t r = control->roll / 2.0f;
-    int16_t p = control->pitch / 2.0f;
-    motorPower.m1 = limitThrust(base_thrust_m1_m4 - r + p + control->yaw);
-    motorPower.m2 = limitThrust(base_thrust_m1_m4 - r - p - control->yaw);
-    motorPower.m3 =  limitThrust(base_thrust_m1_m4 + r - p + control->yaw);
-    motorPower.m4 =  limitThrust(base_thrust_m1_m4 + r + p - control->yaw);
-  #else // QUAD_FORMATION_NORMAL
-    motorPower.m1 = limitThrust(base_thrust_m1_m4 + control->pitch + control->yaw);
-    motorPower.m2 = limitThrust(base_thrust_m1_m4 - control->roll - control->yaw);
-    motorPower.m3 =  limitThrust(base_thrust_m1_m4 - control->pitch + control->yaw);
-    motorPower.m4 =  limitThrust(base_thrust_m1_m4 + control->roll - control->yaw);
+  #ifdef CONFIG_MOTORS_REQUIRE_ARMING
+  if (!motorsIsArmed()) {
+    motorSetEnable = false;
+  }
   #endif
 
-  // Modo de Teste Manual
-  if (motorSetEnable)
+  // 1. O ESTADO DESARMADO  (Trava de Segurança)
+  if (!motorSetEnable)
   {
-    motorsSetRatio(MOTOR_M1, motorPowerSet.m1);
-    motorsSetRatio(MOTOR_M2, motorPowerSet.m2);
-    motorsSetRatio(MOTOR_M3, motorPowerSet.m3);
-    motorsSetRatio(MOTOR_M4, motorPowerSet.m4);
-    motorsSetRatio(MOTOR_M5, motorPowerSet.m5); // add - controle manual do motor 5
+    motorPower.m1 = 0;
+    motorPower.m2 = 0;
+    motorPower.m3 = 0;
+    motorPower.m4 = 0;
+    motorPower.m5 = 0;  
   }
-  // Modo de Voo Normal
+  // 2. O ESTADO ARMADO
   else
   {
-    if (motorPower.m1 < idleThrust) {
-      motorPower.m1 = idleThrust;
-    }
-    if (motorPower.m2 < idleThrust) {
-      motorPower.m2 = idleThrust;
-    }
-    if (motorPower.m3 < idleThrust) {
-      motorPower.m3 = idleThrust;
-    }
-    if (motorPower.m4 < idleThrust) {
-      motorPower.m4 = idleThrust;
-    }
-    if (motorPower.m5 < idleThrust) { // add rotação mínima pro motor central
-      motorPower.m5 = idleThrust;
-    }
+    // O Motor 5 (Central) assume o empuxo principal
+    motorPower.m5 = limitThrust(control->thrust);
 
-    // Envia a velocidade calculada para os motores físicos
-    motorsSetRatio(MOTOR_M1, motorPower.m1);
-    motorsSetRatio(MOTOR_M2, motorPower.m2);
-    motorsSetRatio(MOTOR_M3, motorPower.m3);
-    motorsSetRatio(MOTOR_M4, motorPower.m4);
-    motorsSetRatio(MOTOR_M5, motorPower.m5); // add
+    // Os motores 1 a 4 recebem uma fração do empuxo
+    uint32_t base_thrust_m1_m4 = control->thrust / 5;
+
+    #ifdef QUAD_FORMATION_X
+      int16_t r = control->roll / 2.0f;
+      int16_t p = control->pitch / 2.0f;
+      motorPower.m1 = limitThrust(base_thrust_m1_m4 - r + p + control->yaw);
+      motorPower.m2 = limitThrust(base_thrust_m1_m4 - r - p - control->yaw);
+      motorPower.m3 = limitThrust(base_thrust_m1_m4 + r - p + control->yaw);
+      motorPower.m4 = limitThrust(base_thrust_m1_m4 + r + p - control->yaw);
+    #else // QUAD_FORMATION_NORMAL
+      motorPower.m1 = limitThrust(base_thrust_m1_m4 + control->pitch + control->yaw);
+      motorPower.m2 = limitThrust(base_thrust_m1_m4 - control->roll  - control->yaw);
+      motorPower.m3 = limitThrust(base_thrust_m1_m4 - control->pitch + control->yaw);
+      motorPower.m4 = limitThrust(base_thrust_m1_m4 + control->roll  - control->yaw);
+    #endif
+
+    // Impede que as hélices travem completamente no ar durante o voo
+    if (motorPower.m1 < idleThrust) { motorPower.m1 = idleThrust; }
+    if (motorPower.m2 < idleThrust) { motorPower.m2 = idleThrust; }
+    if (motorPower.m3 < idleThrust) { motorPower.m3 = idleThrust; }
+    if (motorPower.m4 < idleThrust) { motorPower.m4 = idleThrust; }
+    if (motorPower.m5 < idleThrust) { motorPower.m5 = idleThrust; }
   }
-}
 
-// 4. parâmetros e logs: add o m5 para conseguirmos ver a telemetria dele no pc
+  // 3. ENVIA OS VALORES CALCULADOS PARA OS MOTORES FÍSICOS
+  motorsSetRatio(MOTOR_M1, motorPower.m1);
+  motorsSetRatio(MOTOR_M2, motorPower.m2);
+  motorsSetRatio(MOTOR_M3, motorPower.m3);
+  motorsSetRatio(MOTOR_M4, motorPower.m4);
+  motorsSetRatio(MOTOR_M5, motorPower.m5);
+}
+// 4. parâmetros e logs: add o m5 para ver a telemetria dele no pc
 PARAM_GROUP_START(motorPowerSet)
 PARAM_ADD(PARAM_UINT8, enable, &motorSetEnable)
 PARAM_ADD(PARAM_UINT16, m1, &motorPowerSet.m1)

@@ -435,7 +435,7 @@ static void sensorsDeviceInit(void)
         assert(0);
     }
 
-    mpu6050Reset();
+    // mpu6050Reset();
     vTaskDelay(M2T(50));
     // Activate mpu6050
     mpu6050SetSleepEnabled(false);

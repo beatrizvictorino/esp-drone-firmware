@@ -135,7 +135,7 @@ void commanderGetSetpoint(setpoint_t *setpoint, const state_t *state)
     // === MANTÉM A ÚLTIMA INCLINAÇÃO ===
     setpoint->attitude.roll = lastRoll;
     setpoint->attitude.pitch = lastPitch;
-    setpoint->thrust = 36000;
+    setpoint->thrust = 32000;
     
     setpoint->attitudeRate.yaw = 0;
     // Keep Z as it is

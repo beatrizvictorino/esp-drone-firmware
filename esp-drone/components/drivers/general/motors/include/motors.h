@@ -72,7 +72,7 @@
 #define MOT_PWM_CH2  5      // Motor M2 pwmchannel
 #define MOT_PWM_CH3  6      // Motor M3 pwmchannel
 #define MOT_PWM_CH4  7      // Motor M4 pwmchannel     
-#define MOT_PWM_CH5  8      // Motor M5 pwmchannel
+#define MOT_PWM_CH5  0      // Motor M5 pwmchannel
 
 // Test defines
 #define MOTORS_TEST_RATIO         (uint16_t)(0.2*(1<<16))
