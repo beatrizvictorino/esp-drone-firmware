@@ -670,7 +670,7 @@ void mpu6050ResetI2CMaster();
 void mpu6050ResetSensors();
 
 // PWR_MGMT_1 register
-void mpu6050Reset();
+ void mpu6050Reset();
 bool mpu6050GetSleepEnabled();
 void mpu6050SetSleepEnabled(bool enabled);
 bool mpu6050GetWakeCycleEnabled();

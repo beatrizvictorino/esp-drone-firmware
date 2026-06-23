@@ -435,9 +435,17 @@ static void sensorsDeviceInit(void)
         assert(0);
     }
 
-    // mpu6050Reset();
-    vTaskDelay(M2T(50));
-    // Activate mpu6050
+
+    // Reset: Lê a identidade do chip atual antes de agir
+    uint8_t chipID = mpu6050GetDeviceID();
+    
+    // Se for o original (0x68), faz a limpeza de memória necessária
+    if (chipID == 0x68) {
+        mpu6050Reset();
+        vTaskDelay(M2T(50));
+    }
+    
+    // Activate mpu6050 (Mantém acordado tanto o original quanto o clone)
     mpu6050SetSleepEnabled(false);
     // Delay until registers are reset
     vTaskDelay(M2T(100));

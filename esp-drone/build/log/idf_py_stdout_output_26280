@@ -48,7 +48,7 @@ C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/sdkconfig.defaults
 -- Could NOT find Threads (missing: Threads_FOUND) 
 -- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS
 -- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS - Success
--- App "ESPDrone" version: e116ffc-dirty
+-- App "ESPDrone" version: 8e5a35b-dirty
 -- Adding linker script C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/build/esp-idf/esp_system/ld/memory.ld
 -- Adding linker script C:/Espressif/frameworks/esp-idf-v5.0.7/components/esp_system/ld/esp32s3/sections.ld.in
 -- Adding linker script C:/Espressif/frameworks/esp-idf-v5.0.7/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
