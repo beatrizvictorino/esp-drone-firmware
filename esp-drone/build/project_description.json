@@ -1,7 +1,7 @@
 {
     "version":            "1",
     "project_name":       "ESPDrone",
-    "project_version":    "1",
+    "project_version":    "8e5a35b-dirty",
     "project_path":       "C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone",
     "idf_path":           "C:/Espressif/frameworks/esp-idf-v5.0.7",
     "build_dir":          "C:/drone_projeto/esp drone atual/ESP-Drone/Firmware/esp-drone/build",
